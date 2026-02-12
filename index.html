@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأستاذ أحمد أمين | خبير الكيمياء</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <style>
+        :root {
+            --primary-blue: #0f172a; 
+            --gold: #d4af37;        
+            --soft-purple: #3b2d60; 
+            --text-light: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-blue);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* زينة رمضانية وفوانيس */
+        .lantern-right, .lantern-left {
+            position: absolute;
+            top: 20px;
+            width: 80px;
+            z-index: 10;
+            filter: drop-shadow(0 0 10px var(--gold));
+        }
+        .lantern-right { right: 20px; }
+        .lantern-left { left: 20px; }
+
+        /* الخلفية */
+        .ramadan-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 100%);
+            z-index: -1;
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%; height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            opacity: 0.3;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 20px;
+            position: relative;
+            background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)), 
+                        url('https://images.unsplash.com/photo-1576487190100-8809930f7b17?auto=format&fit=crop&q=80&w=1600');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+        }
+
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 5px solid var(--gold);
+            margin-bottom: 20px;
+            object-fit: cover;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .hero h1 { font-size: 3.2rem; color: var(--gold); margin-bottom: 10px; }
+        .hero p { font-size: 1.3rem; margin-bottom: 30px; color: #cbd5e1; }
+
+        .btn-group { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            padding: 14px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-fb { background-color: #1877f2; color: white; }
+        .btn-call { background-color: var(--gold); color: var(--primary-blue); }
+        .btn:hover { transform: scale(1.05); box-shadow: 0 8px 20px rgba(0,0,0,0.4); }
+
+        /* Sections */
+        .section { padding: 100px 20px; max-width: 1100px; margin: 0 auto; }
+        .section-title {
+            text-align: center;
+            font-size: 2.6rem;
+            color: var(--gold);
+            margin-bottom: 60px;
+        }
+
+        .about-card {
+            background: rgba(59, 45, 96, 0.25);
+            padding: 40px;
+            border-radius: 25px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            backdrop-filter: blur(5px);
+            text-align: center;
+            transition: 0.3s;
+        }
+        .about-card:hover { border-color: var(--gold); transform: translateY(-10px); }
+
+        /* Schedule Table */
+        .table-container {
+            overflow-x: auto;
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 20px;
+            border: 1px solid var(--gold);
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 25px; text-align: center; border-bottom: 1px solid rgba(212, 175, 55, 0.1); }
+        th { background: var(--gold); color: var(--primary-blue); font-weight: 900; }
+        tr:hover { background: rgba(212, 175, 55, 0.05); }
+
+        /* Testimonials */
+        .test-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .test-card {
+            background: white; color: #1e293b; padding: 30px; border-radius: 20px; position: relative;
+        }
+        .test-card i { color: var(--gold); font-size: 2rem; margin-bottom: 15px; }
+
+        /* Footer */
+        footer {
+            background: #020617;
+            padding: 60px 20px;
+            text-align: center;
+            border-top: 3px solid var(--gold);
+        }
+        .social-links a { color: var(--gold); font-size: 2rem; margin: 0 15px; transition: 0.3s; }
+        .social-links a:hover { color: white; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .lantern-right, .lantern-left { width: 50px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ramadan-bg"><div class="stars"></div></div>
+
+    <img src="https://cdn-icons-png.flaticon.com/512/3064/3064762.png" class="lantern-right animate__animated animate__pulse animate__infinite" alt="فانوس">
+    <img src="https://cdn-icons-png.flaticon.com/512/3064/3064762.png" class="lantern-left animate__animated animate__pulse animate__infinite" alt="فانوس">
+
+    <section class="hero animate__animated animate__fadeIn">
+        <div class="hero-content">
+            <img src="https://i.ibb.co/m5V4n7N/teacher-placeholder.png" alt="أحمد أمين" class="profile-img">
+            <h1>أحمد أمين</h1>
+            <p>خبير الكيمياء بمحافظة بني سويف | خبرة 5 سنوات</p>
+            <p style="max-width: 700px; margin: 0 auto 30px; font-weight: 300;">
+                "نهدف إلى تبسيط الكيمياء وجعلها مادة ممتعة، من خلال المتابعة المستمرة وأحدث طرق التدريس التفاعلية."
+            </p>
+            <div class="btn-group">
+                <a href="https://www.facebook.com/thementorahmed" target="_blank" class="btn btn-fb">
+                    <i class="fab fa-facebook"></i> الصفحة الرسمية
+                </a>
+                <a href="tel:01288024972" class="btn btn-call">
+                    <i class="fas fa-phone-alt"></i> 01288024972
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">منهجية التعليم 🧪</h2>
+        <div class="about-card animate__animated animate__fadeInUp">
+            <p style="font-size: 1.2rem; margin-bottom: 20px;">
+                نقدم تجربة تعليمية فريدة تعتمد على:
+            </p>
+            <ul style="list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                <li><i class="fas fa-check-circle color-gold"></i> شرح تفاعلي بأمثلة عملية</li>
+                <li><i class="fas fa-check-circle"></i> اختبارات دورية أسبوعية</li>
+                <li><i class="fas fa-check-circle"></i> تبسيط أعقد المفاهيم الكيميائية</li>
+                <li><i class="fas fa-check-circle"></i> متابعة فردية مع كل طالب</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">مواعيد دروس شهر رمضان 🌙</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>المرحلة الدراسية</th>
+                        <th>أيام الحصص</th>
+                        <th>التوقيت</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>الصف الأول الثانوي</td>
+                        <td>الاثنين والخميس</td>
+                        <td>08:00 مساءً</td>
+                    </tr>
+                    <tr>
+                        <td>الصف الثاني الثانوي</td>
+                        <td>الأحد والثلاثاء</td>
+                        <td>08:00 مساءً</td>
+                    </tr>
+                    <tr>
+                        <td>الصف الثالث الثانوي</td>
+                        <td>الأربعاء والجمعة</td>
+                        <td>09:00 مساءً</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">آراء الطلاب ⭐</h2>
+        <div class="test-grid">
+            <div class="test-card">
+                <i class="fas fa-quote-right"></i>
+                <p>"أفضل مدرس كيمياء شرح بطريقة سهلة جدًا، الكيمياء أصبحت مادتي المفضلة."</p>
+                <h4 style="margin-top: 15px;">- أحمد خالد</h4>
+            </div>
+            <div class="test-card">
+                <i class="fas fa-quote-right"></i>
+                <p>"الاختبارات الدورية ساعدتني أطور مستواي وأتعود على نظام الامتحانات الجديد."</p>
+                <h4 style="margin-top: 15px;">- منة الله محمد</h4>
+            </div>
+            <div class="test-card">
+                <i class="fas fa-quote-right"></i>
+                <p>"شرح مبسط وتفاعل رائع داخل الحصة، شكراً مستر أحمد على مجهودك."</p>
+                <h4 style="margin-top: 15px;">- محمود إبراهيم</h4>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="social-links">
+            <a href="https://www.facebook.com/thementorahmed"><i class="fab fa-facebook"></i></a>
+            <a href="https://wa.me/201288024972"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <p style="margin-top: 20px; font-weight: 600;">الأستاذ أحمد أمين - خبير الكيمياء</p>
+        <p>بني سويف | 01288024972</p>
+        <p style="opacity: 0.6; margin-top: 10px;">جميع الحقوق محفوظة © 2026</p>
+    </footer>
+
+    <script>
+        // تأثير ظهور العناصر عند التمرير
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate__fadeInUp');
+                }
+            });
+        });
+
+        document.querySelectorAll('.section').forEach((el) => observer.observe(el));
+    </script>
+</body>
+</html>
